@@ -1,0 +1,22 @@
+{
+  "extName": {
+    "message": "AI 划词助手",
+    "description": "Extension name"
+  },
+  "extDesc": {
+    "message": "划选文本，一键翻译、润色、总结、解释。支持 OpenAI / Claude / DeepSeek 等多种 API。",
+    "description": "Extension description"
+  },
+  "cmd_translate": {
+    "message": "翻译选中文本"
+  },
+  "cmd_polish": {
+    "message": "润色选中文本"
+  },
+  "cmd_summarize": {
+    "message": "总结选中文本"
+  },
+  "cmd_explain": {
+    "message": "解释选中文本"
+  }
+}

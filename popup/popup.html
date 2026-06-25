@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 划词助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- 头部 -->
+    <div class="popup-header">
+      <span class="popup-logo">🤖</span>
+      <span class="popup-title">AI 划词助手</span>
+      <a href="#" class="popup-settings-link" id="open-settings" title="完整设置">⚙️</a>
+    </div>
+
+    <!-- 快速设置 -->
+    <div class="popup-section">
+      <label class="popup-label">API 提供商</label>
+      <select id="provider" class="popup-select">
+        <option value="openai">OpenAI (GPT)</option>
+        <option value="claude">Claude (Anthropic)</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="moonshot">Moonshot (月之暗面)</option>
+        <option value="qwen">通义千问 (阿里)</option>
+        <option value="custom">自定义</option>
+      </select>
+    </div>
+
+    <div class="popup-section" id="api-key-section">
+      <label class="popup-label">API Key</label>
+      <div class="popup-input-group">
+        <input type="password" id="api-key" class="popup-input" placeholder="sk-...">
+        <button id="toggle-key" class="popup-toggle" title="显示/隐藏">👁️</button>
+      </div>
+      <a href="#" class="popup-hint" id="get-key-link" target="_blank">如何获取 API Key？</a>
+    </div>
+
+    <div class="popup-section">
+      <label class="popup-label">模型</label>
+      <select id="model" class="popup-select">
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+      </select>
+    </div>
+
+    <div class="popup-section">
+      <label class="popup-label">自定义 API Base (可选)</label>
+      <input type="text" id="api-base" class="popup-input" placeholder="https://api.openai.com/v1">
+    </div>
+
+    <!-- 功能开关 -->
+    <div class="popup-section">
+      <label class="popup-label">快捷功能</label>
+      <div class="popup-toggles">
+        <label class="popup-toggle-item">
+          <input type="checkbox" id="enable-translate" checked>
+          <span>🔤 翻译</span>
+        </label>
+        <label class="popup-toggle-item">
+          <input type="checkbox" id="enable-polish" checked>
+          <span>✨ 润色</span>
+        </label>
+        <label class="popup-toggle-item">
+          <input type="checkbox" id="enable-summarize" checked>
+          <span>📝 总结</span>
+        </label>
+        <label class="popup-toggle-item">
+          <input type="checkbox" id="enable-explain" checked>
+          <span>💡 解释</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="popup-actions">
+      <button id="save-settings" class="popup-btn popup-btn-primary">💾 保存设置</button>
+    </div>
+
+    <div class="popup-status" id="status-message"></div>
+
+    <!-- 底部 -->
+    <div class="popup-footer">
+      <span>划选文本自动弹出工具栏</span>
+      <span class="popup-version">v1.0.0</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

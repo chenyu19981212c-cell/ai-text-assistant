@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 划词助手 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <!-- 侧边栏 -->
+    <nav class="options-sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">🤖</span>
+        <span class="sidebar-title">AI 划词助手</span>
+        <span class="sidebar-version">v1.0.0</span>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-item active" data-section="api">
+          <span class="nav-icon">🔑</span> API 配置
+        </li>
+        <li class="sidebar-nav-item" data-section="features">
+          <span class="nav-icon">🧩</span> 功能设置
+        </li>
+        <li class="sidebar-nav-item" data-section="prompts">
+          <span class="nav-icon">💬</span> 提示词自定义
+        </li>
+        <li class="sidebar-nav-item" data-section="appearance">
+          <span class="nav-icon">🎨</span> 外观设置
+        </li>
+        <li class="sidebar-nav-item" data-section="history">
+          <span class="nav-icon">📜</span> 使用历史
+        </li>
+        <li class="sidebar-nav-item" data-section="shortcuts">
+          <span class="nav-icon">⌨️</span> 快捷键
+        </li>
+        <li class="sidebar-nav-item" data-section="about">
+          <span class="nav-icon">ℹ️</span> 关于
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="options-main">
+      <!-- API 配置 -->
+      <section class="options-section active" id="section-api">
+        <h2>🔑 API 配置</h2>
+        <p class="section-desc">配置 AI 服务的连接信息。使用前需要获取对应平台的 API Key。</p>
+
+        <div class="form-group">
+          <label>API 提供商</label>
+          <select id="opt-provider">
+            <option value="openai">OpenAI (GPT 系列)</option>
+            <option value="claude">Claude (Anthropic)</option>
+            <option value="deepseek">DeepSeek (高性价比)</option>
+            <option value="moonshot">Moonshot / 月之暗面</option>
+            <option value="qwen">通义千问 / 阿里</option>
+            <option value="custom">自定义 (OpenAI 兼容)</option>
+          </select>
+          <span class="form-hint">推荐 DeepSeek：国内可直接使用，价格低，效果不错</span>
+        </div>
+
+        <div class="form-group">
+          <label>API Key</label>
+          <div class="input-with-btn">
+            <input type="password" id="opt-api-key" placeholder="输入你的 API Key...">
+            <button id="opt-toggle-key" class="btn-icon">👁️</button>
+          </div>
+          <a href="#" class="form-hint link" id="opt-get-key" target="_blank">👉 点击获取 API Key</a>
+        </div>
+
+        <div class="form-group">
+          <label>API Base URL</label>
+          <input type="text" id="opt-api-base" placeholder="https://api.openai.com/v1">
+          <span class="form-hint">OpenAI 兼容接口地址，切换提供商时自动填入</span>
+        </div>
+
+        <div class="form-group">
+          <label>模型</label>
+          <select id="opt-model"></select>
+          <span class="form-hint">小模型便宜快，大模型能力强但贵</span>
+        </div>
+
+        <div class="form-actions">
+          <button id="opt-test-connection" class="btn btn-secondary">🔗 测试连接</button>
+          <button id="opt-save-api" class="btn btn-primary">💾 保存配置</button>
+        </div>
+        <div id="opt-test-result" class="test-result"></div>
+      </section>
+
+      <!-- 功能设置 -->
+      <section class="options-section" id="section-features">
+        <h2>🧩 功能设置</h2>
+        <p class="section-desc">控制哪些功能在划词时显示。</p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-info">
+              <span class="feature-icon">🔤</span>
+              <div>
+                <strong>翻译</strong>
+                <p>将选中文本翻译成中文。快捷键：Alt+T</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-enable-translate" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-info">
+              <span class="feature-icon">✨</span>
+              <div>
+                <strong>润色</strong>
+                <p>优化文本表达，更流畅专业。快捷键：Alt+G</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-enable-polish" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-info">
+              <span class="feature-icon">📝</span>
+              <div>
+                <strong>总结</strong>
+                <p>提炼核心要点，生成要点列表。快捷键：Alt+S</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-enable-summarize" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-info">
+              <span class="feature-icon">💡</span>
+              <div>
+                <strong>解释</strong>
+                <p>用通俗语言解释概念和术语。</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-enable-explain" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-info">
+              <span class="feature-icon">🖱️</span>
+              <div>
+                <strong>右键菜单</strong>
+                <p>在右键菜单中显示 AI 助手选项</p>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-context-menu" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <button id="opt-save-features" class="btn btn-primary">💾 保存设置</button>
+      </section>
+
+      <!-- 提示词自定义 -->
+      <section class="options-section" id="section-prompts">
+        <h2>💬 提示词自定义</h2>
+        <p class="section-desc">自定义每种功能的系统提示词，控制 AI 的输出风格。</p>
+
+        <div class="form-group">
+          <label>翻译提示词</label>
+          <textarea id="opt-prompt-translate" rows="3" class="prompt-input"></textarea>
+          <span class="form-hint">使用占位符：{text} = 选中文本</span>
+        </div>
+
+        <div class="form-group">
+          <label>润色提示词</label>
+          <textarea id="opt-prompt-polish" rows="3" class="prompt-input"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>总结提示词</label>
+          <textarea id="opt-prompt-summarize" rows="3" class="prompt-input"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>解释提示词</label>
+          <textarea id="opt-prompt-explain" rows="3" class="prompt-input"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="opt-reset-prompts" class="btn btn-secondary">🔄 恢复默认</button>
+          <button id="opt-save-prompts" class="btn btn-primary">💾 保存提示词</button>
+        </div>
+      </section>
+
+      <!-- 外观设置 -->
+      <section class="options-section" id="section-appearance">
+        <h2>🎨 外观设置</h2>
+        <p class="section-desc">调整划词工具栏的显示方式。</p>
+
+        <div class="form-group">
+          <label>主题</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="theme" value="auto" checked> 🌓 跟随系统
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="theme" value="light"> ☀️ 浅色
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="theme" value="dark"> 🌙 暗色
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>图标位置</label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="icon-position" value="right" checked> 选中文本右侧
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="icon-position" value="below"> 选中文本下方
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>结果面板字号</label>
+          <select id="opt-font-size">
+            <option value="13px">小 (13px)</option>
+            <option value="14px" selected>中 (14px)</option>
+            <option value="16px">大 (16px)</option>
+            <option value="18px">超大 (18px)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>历史记录上限</label>
+          <input type="number" id="opt-max-history" min="0" max="100" value="20">
+          <span class="form-hint">设为 0 则不保存历史</span>
+        </div>
+
+        <button id="opt-save-appearance" class="btn btn-primary">💾 保存设置</button>
+      </section>
+
+      <!-- 使用历史 -->
+      <section class="options-section" id="section-history">
+        <h2>📜 使用历史</h2>
+        <p class="section-desc">最近使用记录（仅保存在本地）。</p>
+
+        <div class="history-actions">
+          <button id="opt-refresh-history" class="btn btn-secondary">🔄 刷新</button>
+          <button id="opt-clear-history" class="btn btn-danger">🗑️ 清空全部</button>
+        </div>
+
+        <div class="history-list" id="history-list">
+          <p class="empty-state">暂无使用记录</p>
+        </div>
+      </section>
+
+      <!-- 快捷键 -->
+      <section class="options-section" id="section-shortcuts">
+        <h2>⌨️ 快捷键</h2>
+        <p class="section-desc">当前快捷键配置。如需修改，请在 Chrome 快捷键设置中调整。</p>
+
+        <div class="shortcuts-info">
+          <div class="shortcut-item">
+            <span class="shortcut-key">Alt+T</span>
+            <span class="shortcut-desc">翻译选中文本</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key">Alt+G</span>
+            <span class="shortcut-desc">润色选中文本</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key">Alt+S</span>
+            <span class="shortcut-desc">总结选中文本</span>
+          </div>
+          <div class="shortcut-item">
+            <span class="shortcut-key">Alt+E</span>
+            <span class="shortcut-desc">解释选中文本</span>
+          </div>
+        </div>
+
+        <a href="#" id="opt-open-shortcuts" class="btn btn-secondary">
+          🔗 打开 Chrome 快捷键设置
+        </a>
+        <span class="form-hint">在 Chrome 地址栏输入：chrome://extensions/shortcuts</span>
+      </section>
+
+      <!-- 关于 -->
+      <section class="options-section" id="section-about">
+        <h2>ℹ️ 关于 AI 划词助手</h2>
+        <div class="about-content">
+          <div class="about-logo">🤖</div>
+          <h3>AI 划词助手 v1.0.0</h3>
+          <p>一款优雅的浏览器划词 AI 工具。</p>
+          <p>支持 OpenAI、Claude、DeepSeek、通义千问等多种大模型。</p>
+
+          <div class="about-features">
+            <h4>核心功能</h4>
+            <ul>
+              <li>🔤 翻译 — 划选文本，一键翻译</li>
+              <li>✨ 润色 — 优化表达，更专业</li>
+              <li>📝 总结 — 提炼要点，快速阅读</li>
+              <li>💡 解释 — 通俗解读，秒懂概念</li>
+            </ul>
+          </div>
+
+          <div class="about-tips">
+            <h4>💡 使用技巧</h4>
+            <ul>
+              <li>推荐使用 <strong>DeepSeek</strong>（国内直接可用，价格便宜）</li>
+              <li>Ctrl/Cmd + Enter 快速保存设置</li>
+              <li>选中文本后按 ESC 可快速关闭工具栏</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="options.js"></script>
+</body>
+</html>

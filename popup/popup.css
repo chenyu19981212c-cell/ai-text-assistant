@@ -1,0 +1,200 @@
+/* ===== AI 划词助手 - Popup Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+}
+
+.popup-container {
+  padding: 0;
+}
+
+/* ===== Header ===== */
+.popup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.popup-logo {
+  font-size: 22px;
+}
+
+.popup-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+.popup-settings-link {
+  font-size: 16px;
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.popup-settings-link:hover {
+  background: #f5f5f5;
+}
+
+/* ===== Section ===== */
+.popup-section {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.popup-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.popup-select,
+.popup-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #333;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+
+.popup-select:focus,
+.popup-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.1);
+}
+
+.popup-input-group {
+  display: flex;
+  gap: 4px;
+}
+
+.popup-input-group .popup-input {
+  flex: 1;
+}
+
+.popup-toggle {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.popup-toggle:hover {
+  background: #f5f5f5;
+}
+
+.popup-hint {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #1a73e8;
+  text-decoration: none;
+}
+
+.popup-hint:hover {
+  text-decoration: underline;
+}
+
+/* ===== Toggles ===== */
+.popup-toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.popup-toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.popup-toggle-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #1a73e8;
+  cursor: pointer;
+}
+
+/* ===== Buttons ===== */
+.popup-actions {
+  padding: 14px 16px;
+}
+
+.popup-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.popup-btn-primary {
+  background: #1a73e8;
+  color: #fff;
+}
+
+.popup-btn-primary:hover {
+  background: #1557b0;
+}
+
+.popup-btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* ===== Status ===== */
+.popup-status {
+  padding: 0 16px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+  min-height: 18px;
+  transition: all 0.3s;
+}
+
+.popup-status.success { color: #2e7d32; }
+.popup-status.error { color: #c62828; }
+
+/* ===== Footer ===== */
+.popup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 11px;
+  color: #bbb;
+}
+
+.popup-version {
+  font-family: monospace;
+}
